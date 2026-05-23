@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お菓子屋 ひとくち | 松江 ヴィーガン&グルテンフリー焼き菓子</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --ink: #1a1a18;
+    --ink-md: #4c4c48;
+    --ink-lt: #9c9c96;
+    --ink-xlt: #c8c8c2;
+    --sand: #e6ddd2;
+    --sand-lt: #f2ece4;
+    --sand-pale: #f8f5f0;
+    --tan: #aa9278;
+    --tan-lt: #c8b4a0;
+    --tan-pale: #ede4da;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .photo-ph {
+    width: 100%;
+    height: 100%;
+    background: var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-lt);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    font-family: 'Josefin Sans', sans-serif;
+  }
+  .photo-ph.light-tan { background: var(--tan-pale); }
+  .photo-ph.mid { background: #d8d0c8; }
+
+  .en { font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.12em; }
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--tan);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .divider { width: 32px; height: 1px; background: var(--tan); margin: 1.5rem 0; }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 40px; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, border-color 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  header.scrolled {
+    background: rgba(250,250,248,0.96);
+    border-color: var(--sand);
+  }
+  .header-logo {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--white);
+    transition: color 0.4s;
+  }
+  header.scrolled .header-logo { color: var(--ink); }
+  nav { display: flex; gap: 2.5rem; }
+  nav a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.3s;
+  }
+  header.scrolled nav a { color: var(--ink-lt); }
+  nav a:hover { color: var(--tan) !important; }
+  @media (max-width: 600px) { nav { display: none; } }
+
+  /* HERO */
+  #hero {
+    height: 100svh;
+    min-height: 580px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg .photo-ph { background: #ccc4b8; }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(20,18,16,0.42);
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 0 1.5rem;
+  }
+  .hero-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    letter-spacing: 0.3em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+  .hero-title-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.35em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-line {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.35);
+    margin: 0 auto 2rem;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.4rem 0.9rem;
+  }
+
+  /* CONCEPT */
+  #concept { padding: 7rem 2rem; background: var(--white); }
+  .concept-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .concept-copy {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 0.95rem;
+    line-height: 2.2;
+    color: var(--ink-md);
+    margin-bottom: 1.8rem;
+  }
+  .concept-quote {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.9;
+    border-left: 2px solid var(--tan);
+    padding-left: 1.2rem;
+    margin-top: 2rem;
+  }
+  .concept-photo { height: 480px; position: relative; }
+  .concept-photo .photo-ph { position: absolute; inset: 0; }
+  @media (max-width: 700px) {
+    .concept-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .concept-photo { height: 280px; }
+  }
+
+  /* FEATURES */
+  #features { padding: 6rem 2rem; background: var(--sand-pale); }
+  .features-inner { max-width: 900px; margin: 0 auto; }
+  .features-header { margin-bottom: 3.5rem; }
+  .features-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--sand);
+  }
+  .feature-item { background: var(--white); padding: 2.5rem 2rem; }
+  .feature-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--tan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .feature-icon i { color: var(--tan); font-size: 0.9rem; }
+  .feature-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+  .feature-body { font-size: 0.8rem; color: var(--ink-lt); line-height: 1.9; }
+  @media (max-width: 700px) { .features-list { grid-template-columns: 1fr; } }
+
+  /* MENU */
+  #menu { padding: 7rem 2rem; background: var(--white); }
+  .menu-inner { max-width: 900px; margin: 0 auto; }
+  .menu-header { margin-bottom: 3.5rem; }
+  .menu-featured {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--sand);
+    margin-bottom: 1px;
+  }
+  .menu-featured-photo { height: 360px; position: relative; }
+  .menu-featured-photo .photo-ph { position: absolute; inset: 0; }
+  .menu-featured-info {
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--sand-pale);
+  }
+  .menu-bestseller {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--tan);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .menu-bestseller::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--tan);
+  }
+  .menu-featured-name {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .menu-featured-name-en {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--ink-lt);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .menu-featured-desc {
+    font-size: 0.82rem;
+    color: var(--ink-md);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+  .menu-featured-price {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .menu-featured-price span {
+    font-size: 0.7rem;
+    color: var(--ink-lt);
+    letter-spacing: 0.05em;
+    margin-left: 0.3rem;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--sand);
+  }
+  .menu-item { background: var(--bg); }
+  .menu-item-photo { height: 150px; position: relative; overflow: hidden; }
+  .menu-item-photo .photo-ph { position: absolute; inset: 0; }
+  .menu-item-info { padding: 1.1rem 1.1rem 1.4rem; }
+  .menu-item-name {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .menu-item-note {
+    font-size: 0.72rem;
+    color: var(--ink-lt);
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+  .menu-item-price {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--ink-md);
+  }
+  .menu-note {
+    margin-top: 2rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--sand);
+    font-size: 0.78rem;
+    color: var(--ink-lt);
+    line-height: 1.8;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .menu-note i { color: var(--tan); flex-shrink: 0; margin-top: 0.2rem; }
+  @media (max-width: 700px) {
+    .menu-featured { grid-template-columns: 1fr; }
+    .menu-featured-photo { height: 220px; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* VOICES */
+  #voices { padding: 6rem 2rem; background: var(--sand-pale); }
+  .voices-inner { max-width: 900px; margin: 0 auto; }
+  .voices-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .voice-card { background: var(--white); padding: 2rem; }
+  .voice-stars { color: var(--tan); font-size: 0.7rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .voice-text {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 0.83rem;
+    line-height: 2;
+    color: var(--ink-md);
+    margin-bottom: 1.2rem;
+  }
+  .voice-name {
+    font-size: 0.7rem;
+    color: var(--ink-xlt);
+    letter-spacing: 0.1em;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+  @media (max-width: 700px) { .voices-grid { grid-template-columns: 1fr; } }
+
+  /* NEWS */
+  #news { padding: 6rem 2rem; background: var(--white); }
+  .news-inner { max-width: 900px; margin: 0 auto; }
+  .news-note { font-size: 0.7rem; color: var(--ink-lt); margin-top: 0.4rem; }
+  .news-list { margin-top: 2.5rem; border-top: 1px solid var(--sand); }
+  .news-item {
+    display: grid;
+    grid-template-columns: 6rem auto 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--sand);
+  }
+  .news-date {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--ink-lt);
+    white-space: nowrap;
+  }
+  .news-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    background: var(--tan-pale);
+    color: var(--tan);
+    padding: 0.15rem 0.6rem;
+    white-space: nowrap;
+  }
+  .news-body { font-size: 0.83rem; color: var(--ink-md); }
+  @media (max-width: 600px) {
+    .news-item { grid-template-columns: auto 1fr; }
+    .news-body { grid-column: 1/-1; }
+  }
+
+  /* INSTAGRAM */
+  #instagram { padding: 5rem 2rem; background: var(--bg); text-align: center; }
+  .instagram-inner { max-width: 900px; margin: 0 auto; }
+  .insta-handle {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--tan);
+    margin: 0.5rem 0 2.5rem;
+  }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+  .insta-cell { aspect-ratio: 1; position: relative; overflow: hidden; }
+  .insta-cell .photo-ph { position: absolute; inset: 0; }
+  @media (max-width: 600px) { .insta-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ACCESS */
+  #access { padding: 6rem 2rem; background: var(--white); }
+  .access-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .access-table { margin-top: 2rem; border-top: 1px solid var(--sand); width: 100%; }
+  .access-table tr { border-bottom: 1px solid var(--sand); }
+  .access-table td {
+    padding: 0.85rem 0;
+    font-size: 0.82rem;
+    vertical-align: top;
+  }
+  .access-table td:first-child {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--tan);
+    width: 6rem;
+    padding-right: 1rem;
+    white-space: nowrap;
+  }
+  .access-table .closed td { color: var(--ink-xlt); }
+  .map-wrap { height: 380px; position: relative; }
+  .map-wrap iframe { width: 100%; height: 100%; border: none; filter: grayscale(20%) sepia(5%); }
+  .access-note {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    color: var(--ink-lt);
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .access-note i { color: var(--tan); margin-top: 0.15rem; font-size: 0.7rem; }
+  @media (max-width: 700px) {
+    .access-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .map-wrap { height: 260px; }
+  }
+
+  /* CONTACT */
+  #contact { padding: 5rem 2rem; background: var(--sand-pale); text-align: center; }
+  .contact-inner { max-width: 480px; margin: 0 auto; }
+  .contact-lead {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 0.88rem;
+    color: var(--ink-md);
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    line-height: 2;
+  }
+  .contact-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.8rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.75; }
+  .btn-instagram { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff; }
+
+  /* FAQ */
+  #faq { padding: 5rem 2rem; background: var(--white); }
+  .faq-inner { max-width: 640px; margin: 0 auto; }
+  .faq-list { margin-top: 2.5rem; }
+  .faq-item { border-bottom: 1px solid var(--sand); }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    cursor: pointer;
+    gap: 1rem;
+  }
+  .faq-q-text {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .faq-q-text::before {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    content: 'Q. ';
+    color: var(--tan);
+    letter-spacing: 0.05em;
+    margin-right: 0.2rem;
+  }
+  .faq-icon { color: var(--tan); font-size: 0.7rem; flex-shrink: 0; transition: transform 0.3s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-a-inner {
+    padding: 0 0 1.2rem 1.5rem;
+    font-size: 0.83rem;
+    color: var(--ink-md);
+    line-height: 1.9;
+  }
+  .faq-a-inner::before {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    content: 'A. ';
+    color: var(--tan-lt);
+    margin-right: 0.2rem;
+  }
+
+  /* FOOTER */
+  footer { background: var(--ink); padding: 3.5rem 2rem; text-align: center; }
+  .footer-logo {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    font-size: 1.1rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 0.5rem;
+  }
+  .footer-sub {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+  }
+  .footer-copy {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  .insta-embed-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .insta-embed-row .instagram-media {
+    flex-shrink: 0 !important;
+    min-width: 280px !important;
+    max-width: 320px !important;
+    scroll-snap-align: start;
+  }
+  /* ===== ANIMATIONS ===== */
+  @keyframes heroIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .hero-content { animation: heroIn 0.9s ease 0.2s both; }
+  .anim { opacity:0; transform:translateY(24px); transition:opacity 0.65s ease,transform 0.65s ease; }
+  .anim.visible { opacity:1; transform:translateY(0); }
+  .anim.d1 { transition-delay:0.12s; } .anim.d2 { transition-delay:0.24s; } .anim.d3 { transition-delay:0.36s; }
+</style>
+</head>
+<body>
+
+<div id="demo-bar" style="position:sticky;top:0;z-index:9999;background:#1a1a1a;color:rgba(255,255,255,0.85);text-align:center;font-size:0.72rem;letter-spacing:0.12em;padding:8px 16px;font-family:sans-serif;">
+  &#x1F4CB; これはデモサイトです &nbsp;|&nbsp; 実際のサービスとは異なります &nbsp;|&nbsp; Linen Works 制作見本
+</div>
+
+<header id="site-header">
+  <div class="header-logo en">Hitokuchi</div>
+  <nav>
+    <a href="#concept">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#access">Access</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="hero-bg">
+    <img src="photos/cake_shortcake.jpg" alt="ヴィーガンお菓子" style="width:100%;height:100%;object-fit:cover;">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">Vegan &amp; Gluten-free · Matsue</p>
+    <h1 class="hero-title">Hitokuchi</h1>
+    <p class="hero-title-jp">お菓子屋 ひとくち</p>
+    <div class="hero-line"></div>
+    <div class="hero-tags">
+      <span class="hero-tag">Vegan</span>
+      <span class="hero-tag">Gluten Free</span>
+      <span class="hero-tag">Organic</span>
+      <span class="hero-tag">Egg · Dairy · Wheat Free</span>
+    </div>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="concept-inner">
+    <div class="concept-text fade-in">
+      <span class="section-label">Concept</span>
+      <h2 class="section-title">誰もが、安心して<br>口にできるお菓子を</h2>
+      <div class="divider"></div>
+      <p class="concept-copy">
+        卵も、乳製品も、小麦粉も使いません。
+        素材は有機米の米粉と、厳選したオーガニックフルーツ。
+        アレルギーのある方も、ヴィーガンの方も、
+        思想や宗教の違いに関わらず、
+        誰もがためらわずに手に取れるお菓子を目指しています。
+      </p>
+      <p class="concept-copy">
+        松江市殿町、宗忠神社参道沿いの小さなお店です。
+        ひと口食べたら、もうひと口。
+        そんなお菓子だけをそろえています。
+      </p>
+      <blockquote class="concept-quote">
+        「体に入るものが、体をつくる。<br>
+        だからこそ、おいしくて、やさしいものを。」
+      </blockquote>
+    </div>
+    <div class="concept-photo fade-in" style="overflow:hidden;">
+      <img src="photos/cake_tart.jpg" alt="ひとくちのお菓子" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="features-inner">
+    <div class="features-header fade-in">
+      <span class="section-label">Our Promise</span>
+      <h2 class="section-title">ひとくちのこだわり</h2>
+    </div>
+    <div class="features-list">
+      <div class="feature-item fade-in">
+        <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+        <h3 class="feature-title">卵・乳・小麦<br>不使用</h3>
+        <p class="feature-body">
+          アレルギーをお持ちの方、ヴィーガンの方、
+          どなたでも安心して食べていただけるよう、
+          3大アレルゲンを一切使用していません。
+        </p>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h3 class="feature-title">有機・オーガニック<br>素材</h3>
+        <p class="feature-body">
+          農薬・化学肥料不使用の有機米粉をベースに、
+          有機フルーツや厳選した素材だけを使用。
+          素材の風味をそのままお菓子に閉じ込めます。
+        </p>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="feature-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+        <h3 class="feature-title">ひと口サイズの<br>手作り焼き菓子</h3>
+        <p class="feature-body">
+          毎日少量ずつ丁寧に焼き上げています。
+          小さなひと口サイズだから、
+          いろんな味を気軽に試せます。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="menu-inner">
+    <div class="menu-header fade-in">
+      <span class="section-label">Menu</span>
+      <h2 class="section-title">お菓子のご案内</h2>
+    </div>
+
+    <div class="menu-featured fade-in">
+      <div class="menu-featured-photo" style="overflow:hidden;">
+        <img src="photos/cake_choux.jpg" alt="パイナップルケーキ" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="menu-featured-info">
+        <div class="menu-bestseller">Signature</div>
+        <h3 class="menu-featured-name">パイナップルケーキ</h3>
+        <p class="menu-featured-name-en">Pineapple Cake</p>
+        <p class="menu-featured-desc">
+          台湾発祥の焼き菓子をヴィーガン仕様で。
+          ほんのりとしたココナッツ香るクッキー生地に、
+          パイナップル餡をぎゅっと包んだひとくちサイズ。
+          新潟から食べに来るお客様もいるほど、
+          遠くからでも訪れる人を引き寄せる看板商品です。
+        </p>
+        <div class="menu-featured-price">¥550 <span>/ 4個入り</span></div>
+      </div>
+    </div>
+
+    <div class="menu-grid fade-in">
+      <div class="menu-item">
+        <div class="menu-item-photo" style="overflow:hidden;"><img src="photos/cake_tart.jpg" alt="焼きタルト" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="menu-item-info">
+          <p class="menu-item-name">焼きタルト</p>
+          <p class="menu-item-note">定番4種 + 季節限定2種、計6種類</p>
+          <p class="menu-item-price">¥270</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo" style="overflow:hidden;"><img src="photos/cake_montblanc.jpg" alt="クッキー" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="menu-item-info">
+          <p class="menu-item-name">クッキー</p>
+          <p class="menu-item-note">島根県産抹茶・有機ococoa など</p>
+          <p class="menu-item-price">¥250</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo" style="overflow:hidden;"><img src="photos/cake_chocolate.jpg" alt="ヴィーガンチョコレート" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="menu-item-info">
+          <p class="menu-item-name">ヴィーガンチョコレート</p>
+          <p class="menu-item-note">人気商品・数量限定</p>
+          <p class="menu-item-price">価格はお問い合わせ</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo" style="overflow:hidden;"><img src="photos/cake_choux.jpg" alt="ドリンク" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="menu-item-info">
+          <p class="menu-item-name">ドリンク</p>
+          <p class="menu-item-note">ゴールドキウイ・オーガニックオレンジ 等（100%無添加）</p>
+          <p class="menu-item-price">¥450</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-note fade-in">
+      <i class="fa-solid fa-circle-info"></i>
+      <p>商品はすべて手作りのため、日によって内容が異なります。当日の在庫はInstagram（@okashiya_hitokuchi）でご確認ください。売り切れ次第終了となります。</p>
+    </div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="voices-inner">
+    <div class="fade-in">
+      <span class="section-label">Voices</span>
+      <h2 class="section-title">お客様の声</h2>
+    </div>
+    <div class="voices-grid">
+      <div class="voice-card fade-in">
+        <div class="voice-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="voice-text">
+          新潟から車でパイナップルケーキを食べに来ました。ひとくちサイズなのに食べ出すと止まらなくて、気がついたら2袋目に手が伸びていました。また必ず来ます。
+        </p>
+        <p class="voice-name">30s · Female · Niigata</p>
+      </div>
+      <div class="voice-card fade-in">
+        <div class="voice-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="voice-text">
+          美味しい小さなスイーツやタルトが揃う隠れた名店。すべてヴィーガンでグルテンフリーなのに、こんなに美味しいとは思わなかった。お店の雰囲気もシンプルで居心地がいい。
+        </p>
+        <p class="voice-name">Local Guide</p>
+      </div>
+      <div class="voice-card fade-in">
+        <div class="voice-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="voice-text">
+          ドリンクとヴィーガンデザートを楽しめて本当に良かった。雰囲気もリラックスできて、どれも美味しかった。松江にいらっしゃるなら、ぜひ立ち寄ってみてください。
+        </p>
+        <p class="voice-name">Tourist · Matsue</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="news-inner">
+    <div class="fade-in">
+      <span class="section-label">News</span>
+      <h2 class="section-title">お知らせ</h2>
+      <p class="news-note">※ 実際の運用時はInstagramと連携し、最新情報をご確認いただけます</p>
+    </div>
+    <div class="news-list fade-in">
+      <div class="news-item">
+        <span class="news-date">2026.05.01</span>
+        <span class="news-tag">営業案内</span>
+        <span class="news-body">5月の営業スケジュールをInstagramにて公開しました。</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026.04.20</span>
+        <span class="news-tag">新商品</span>
+        <span class="news-body">春の新作タルト2種（マンゴー・ストロベリー）の販売を開始しました。</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026.04.01</span>
+        <span class="news-tag">お知らせ</span>
+        <span class="news-body">GW期間中の営業は通常どおりです。売り切れ次第終了となります。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instagram">
+  <div class="instagram-inner fade-in">
+    <span class="section-label" style="display:block;text-align:center">Instagram</span>
+    <h2 class="section-title" style="text-align:center">今日のお菓子はInstagramで</h2>
+    <p class="insta-handle">@okashiya_hitokuchi</p>
+    <div class="insta-embed-row">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DXvW29rkRsI/" data-instgrm-version="14">&nbsp;</blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYojQclklbb/" data-instgrm-version="14">&nbsp;</blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYlbftfkqTO/" data-instgrm-version="14">&nbsp;</blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYi2vkqEZOg/" data-instgrm-version="14">&nbsp;</blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYYcrYpknIy/" data-instgrm-version="14">&nbsp;</blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYVVrraEsaH/" data-instgrm-version="14">&nbsp;</blockquote>
+    </div>
+    <script async src="https://www.instagram.com/embed.js"></script>
+  </div>
+</section>
+
+<section id="access">
+  <div class="access-inner">
+    <div class="access-info fade-in">
+      <span class="section-label">Access</span>
+      <h2 class="section-title">アクセス・営業時間</h2>
+      <table class="access-table">
+        <tbody>
+          <tr><td>Mon – Wed</td><td>9:00 – 12:00</td></tr>
+          <tr class="closed"><td>Thu – Fri</td><td>定休日</td></tr>
+          <tr><td>Sat</td><td>14:00 – 17:00</td></tr>
+          <tr><td>Sun</td><td>9:00 – 12:00</td></tr>
+          <tr><td>Address</td><td>島根県松江市殿町336A<br><small style="color:var(--ink-lt)">松江宗忠神社参道沿い</small></td></tr>
+          <tr><td>Parking</td><td>なし（近隣有料駐車場をご利用ください）</td></tr>
+        </tbody>
+      </table>
+      <p class="access-note">
+        <i class="fa-solid fa-circle-info"></i>
+        営業日・時間は月ごとに変更になる場合があります。最新情報はInstagram（@okashiya_hitokuchi）でご確認ください。
+      </p>
+    </div>
+    <div class="map-wrap fade-in">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d810.5!2d133.0505!3d35.4735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x355373ceb7e05c43%3A0x4820cf95c00a5a95!2z5qCq5byP5Lya56S-IOOBsFOxOTZB!5e0!3m2!1sja!2sjp!4v1700000000001"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner fade-in">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title">お問い合わせ</h2>
+    <p class="contact-lead">
+      ご質問・オーダーのご相談は<br>
+      InstagramのDMにてお気軽にどうぞ。
+    </p>
+    <div class="contact-btns">
+      <a href="https://www.instagram.com/okashiya_hitokuchi/" target="_blank" class="btn btn-instagram">
+        <i class="fa-brands fa-instagram"></i> Instagram DM
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq-inner">
+    <div class="fade-in">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">よくあるご質問</h2>
+    </div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">ヴィーガンじゃなくても食べられますか？</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </div>
+        <div class="faq-a">
+          <p class="faq-a-inner">もちろんです。ヴィーガン・グルテンフリーのお菓子ですが、「体にいいものを食べたい」「アレルギーがあって甘いものを諦めていた」という方をはじめ、どなたでも楽しんでいただけます。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">営業日はどうやって確認できますか？</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </div>
+        <div class="faq-a">
+          <p class="faq-a-inner">月ごとの営業スケジュールをInstagram（@okashiya_hitokuchi）の投稿やストーリーズでお知らせしています。月初めに告知しますので、フォローしてお待ちください。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">当日行って品物がないことはありますか？</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </div>
+        <div class="faq-a">
+          <p class="faq-a-inner">お菓子は手作りのため、売り切れ次第終了となります。ご来店前にInstagramで当日の販売情報をご確認いただくことをおすすめします。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">ギフト用の包装はできますか？</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </div>
+        <div class="faq-a">
+          <p class="faq-a-inner">はい、ギフト用の包装に対応しております。アレルギーのある方へのプレゼントにも喜ばれています。詳細はInstagram DMにてお問い合わせください。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">駐車場はありますか？</span>
+          <i class="fa-solid fa-plus faq-icon"></i>
+        </div>
+        <div class="faq-a">
+          <p class="faq-a-inner">店舗専用の駐車場はございません。近隣の有料駐車場をご利用ください。松江宗忠神社周辺にコインパーキングがいくつかございます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Okashiya Hitokuchi</div>
+  <p class="footer-sub">お菓子屋 ひとくち</p>
+  <p class="footer-copy">&copy; 2026 Okashiya Hitokuchi. All rights reserved.</p>
+</footer>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.label,.sec-title,.svc-card,.menu-item,.phil-item,.reason-card,.flow-item,.case-item,.about-grid > *,.contact-inner > *,.contact-grid > *,.tel-block,.contact-info,.hero-badge,.about-lead,.about-body,.insta-handle,.insta-link');
+  els.forEach(function(el){el.classList.add('anim');});
+  document.querySelectorAll('[class$="-grid"],[class$="-list"],[class$="-items"]').forEach(function(g){
+    [].slice.call(g.children).forEach(function(c,i){if(i===1)c.classList.add('d1');else if(i===2)c.classList.add('d2');else if(i===3)c.classList.add('d3');});
+  });
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+  var bg=document.querySelector('.hero-bg');
+  if(bg)window.addEventListener('scroll',function(){bg.style.transform='translateY('+(window.scrollY*.35)+'px)';},{passive:true});
+})();
+</script>
+</body>
+</html>

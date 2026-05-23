@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>杉原本店 | 出雲大社のガス・水道・リフォーム専門店</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #f7f5f0;
+      --dark:   #1e3a2f;
+      --green:  #2e6b50;
+      --light-green: #c5dbd1;
+      --orange: #d97b2b;
+      --text:   #2d2d2d;
+      --muted:  #5a5a5a;
+      --border: #d8e4df;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(30,58,47,0.96);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+    .nav-logo-main {
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 0.1em;
+      font-weight: bold;
+    }
+    .nav-logo-sub {
+      font-size: 0.65rem;
+      color: var(--light-green);
+      letter-spacing: 0.2em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-tel {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 0.4rem 1rem;
+      font-weight: bold;
+      font-size: 0.82rem !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5rem 5rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1566204978576-77f6addcef4d?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(30,58,47,0.88) 0%,
+        rgba(30,58,47,0.6) 55%,
+        rgba(30,58,47,0.25) 100%
+      );
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 580px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      padding: 0.3rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      color: #fff;
+      line-height: 1.45;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title span {
+      color: var(--light-green);
+    }
+    .hero-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 2;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      transition: background 0.3s;
+    }
+    .btn-primary:hover { background: #c06a22; }
+    .btn-outline {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 5rem 5rem; }
+    .label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.5em;
+      color: var(--orange);
+      margin-bottom: 0.8rem;
+      font-weight: bold;
+    }
+    .sec-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      color: var(--dark);
+      line-height: 1.5;
+      font-weight: bold;
+      margin-bottom: 2rem;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-wrap { background: #fff; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      background: var(--border);
+    }
+    .about-sticker {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--dark);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      font-size: 0.75rem;
+      line-height: 2;
+      letter-spacing: 0.05em;
+      min-width: 9rem;
+      text-align: center;
+    }
+    .about-sticker strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--light-green);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .about-lead {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--dark);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .about-body {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 2.2;
+      margin-bottom: 1rem;
+    }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .about-tag {
+      font-size: 0.72rem;
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 0.2rem 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-wrap { background: var(--dark); }
+    .services-wrap .label { color: var(--light-green); }
+    .services-wrap .sec-title { color: #fff; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .svc-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .svc-card:hover { border-color: var(--orange); }
+    .svc-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      background: rgba(255,255,255,0.08);
+    }
+    .svc-body { padding: 1.5rem; }
+    .svc-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .svc-name {
+      font-size: 1rem;
+      color: var(--light-green);
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+    }
+    .svc-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 2;
+    }
+    .svc-list {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+    .svc-list li {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      padding: 0.2rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .svc-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+
+    /* ===== REASONS ===== */
+    .reasons-wrap { background: #f0f5f2; }
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .reason-card {
+      background: #fff;
+      padding: 2rem;
+      border-top: 3px solid var(--orange);
+    }
+    .reason-num {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-family: Georgia, serif;
+    }
+    .reason-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+    }
+    .reason-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-wrap { background: var(--dark); }
+    .contact-wrap .label { color: var(--light-green); }
+    .contact-wrap .sec-title { color: #fff; }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 2.5rem;
+    }
+    .tel-block {
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2.5rem;
+    }
+    .tel-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      color: var(--light-green);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .tel-number {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 0.05em;
+      display: block;
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+    }
+    .tel-number:hover { color: var(--light-green); }
+    .tel-hours {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .c-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .c-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      color: var(--light-green);
+    }
+    .c-val {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+    }
+    .contact-note {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 2;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f1f18;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.5rem; }
+      .hero { padding: 6rem 1.5rem 4rem; }
+      .about-grid,
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reasons-grid { grid-template-columns: 1fr; }
+      .about-sticker { display: none; }
+      .hero-btns { flex-direction: column; }
+    }
+    /* ===== ANIMATIONS ===== */
+    @keyframes heroIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .hero-content { animation: heroIn 0.9s ease 0.2s both; }
+    .anim { opacity:0; transform:translateY(24px); transition:opacity 0.65s ease,transform 0.65s ease; }
+    .anim.visible { opacity:1; transform:translateY(0); }
+    .anim.d1 { transition-delay:0.12s; } .anim.d2 { transition-delay:0.24s; } .anim.d3 { transition-delay:0.36s; }
+  </style>
+</head>
+<body>
+
+<div id="demo-bar" style="position:sticky;top:0;z-index:9999;background:#1a1a1a;color:rgba(255,255,255,0.85);text-align:center;font-size:0.72rem;letter-spacing:0.12em;padding:8px 16px;font-family:sans-serif;">
+  &#x1F4CB; これはデモサイトです &nbsp;|&nbsp; 実際のサービスとは異なります &nbsp;|&nbsp; Linen Works 制作見本
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">杉原本店</span>
+    <span class="nav-logo-sub">SUGIHARA HONTEN</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">会社について</a></li>
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#reasons">選ばれる理由</a></li>
+    <li><a href="#contact" class="nav-tel">&#x260E; 0853-53-2950</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">出雲大社町 地域密着30年以上</span>
+    <h1 class="hero-title">
+      暮らしのこと、<br>
+      <span>まるごと</span>お任せください。
+    </h1>
+    <p class="hero-desc">
+      ガスのことも、キッチンのことも、お風呂のことも。<br>
+      小さな修理から大きなリフォームまで、<br>
+      出雲大社の町でずっと暮らしを支えてきました。
+    </p>
+    <div class="hero-btns">
+      <a href="tel:0853-53-2950" class="btn-primary">&#x260E; まずは電話で相談する</a>
+      <a href="#services" class="btn-outline">サービスを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-wrap" id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img
+        class="about-img"
+        src="https://images.unsplash.com/photo-1577790668485-b3e70d84b462?auto=format&fit=crop&w=700&q=80"
+        alt="地域の住まい"
+      >
+      <div class="about-sticker">
+        <strong>大社町</strong>
+        地域密着<br>専門店
+      </div>
+    </div>
+    <div>
+      <span class="label">ABOUT</span>
+      <h2 class="sec-title">
+        あなたの町のガス屋さんが、<br>リフォームもお手伝いします。
+      </h2>
+      <p class="about-lead">
+        出雲市大社町で、地域の暮らしを支えてきた専門店です。
+      </p>
+      <p class="about-body">
+        LPガスの供給から始まり、キッチン・バスルーム・給湯器の交換、
+        水道・電気工事、増改築まで、住まいに関することなら何でもご相談ください。
+      </p>
+      <p class="about-body">
+        「業者に頼むほどでもないかな」と思っていることも、
+        まずはお気軽にお電話ください。
+        小さなことから、一緒に考えます。
+      </p>
+      <div class="about-tags">
+        <span class="about-tag">LPガス</span>
+        <span class="about-tag">システムキッチン</span>
+        <span class="about-tag">バスルーム</span>
+        <span class="about-tag">給湯器</span>
+        <span class="about-tag">水道工事</span>
+        <span class="about-tag">電気工事</span>
+        <span class="about-tag">リフォーム</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services-wrap" id="services">
+  <span class="label">SERVICES</span>
+  <h2 class="sec-title">サービス一覧</h2>
+  <div class="services-grid">
+
+    <div class="svc-card">
+      <img
+        class="svc-img"
+        src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=700&q=80"
+        alt="システムキッチン"
+      >
+      <div class="svc-body">
+        <span class="svc-name">キッチン・バスリフォーム</span>
+        <p class="svc-desc">システムキッチンの自由設計から、バスルームの入れ替えまで。使いやすさと見た目の両方にこだわります。</p>
+        <ul class="svc-list">
+          <li>システムキッチン（自由設計）</li>
+          <li>システムバスルーム</li>
+          <li>洗面台・トイレ交換</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <img
+        class="svc-img"
+        src="https://images.unsplash.com/photo-1730635249891-7fead20f92f3?auto=format&fit=crop&w=700&q=80"
+        alt="給湯器・ガス"
+      >
+      <div class="svc-body">
+        <span class="svc-name">LPガス・給湯器</span>
+        <p class="svc-desc">LPガスの供給・安全管理から、給湯器の交換まで。ガスのことはまるごとお任せください。</p>
+        <ul class="svc-list">
+          <li>LPガス供給・切り替え</li>
+          <li>ガス給湯器交換</li>
+          <li>ガス機器の安全点検</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-body" style="padding-top:2rem">
+        <span class="svc-name">水道・電気工事</span>
+        <p class="svc-desc">水漏れ修理から配管工事まで、水まわりのトラブルに迅速対応。電気工事もあわせてお任せいただけます。</p>
+        <ul class="svc-list">
+          <li>水道修理・配管工事</li>
+          <li>電気配線工事</li>
+          <li>コンセント・照明の増設</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-body" style="padding-top:2rem">
+        <span class="svc-name">増改築・リフォーム全般</span>
+        <p class="svc-desc">小規模な内装工事から、増改築まで幅広く対応。ガス・水道・電気を一社でまとめて依頼できます。</p>
+        <ul class="svc-list">
+          <li>内装リフォーム</li>
+          <li>増改築工事</li>
+          <li>コンロ交換など小工事も対応</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== REASONS ===== -->
+<section class="reasons-wrap" id="reasons">
+  <span class="label">WHY SUGIHARA</span>
+  <h2 class="sec-title">選ばれる3つの理由</h2>
+  <div class="reasons-grid">
+
+    <div class="reason-card">
+      <div class="reason-num">01</div>
+      <h3 class="reason-title">地域に根付いた安心感</h3>
+      <p class="reason-text">
+        出雲市大社町で長年にわたって営業してきた地元の専門店。
+        顔の見える関係で、気軽に相談できます。
+      </p>
+    </div>
+
+    <div class="reason-card">
+      <div class="reason-num">02</div>
+      <h3 class="reason-title">ガス・水道・電気を一社で</h3>
+      <p class="reason-text">
+        リフォームで複数の業者を呼ぶ手間がありません。
+        ガス・水道・電気をまとめて一社に任せられます。
+      </p>
+    </div>
+
+    <div class="reason-card">
+      <div class="reason-num">03</div>
+      <h3 class="reason-title">小さな工事も歓迎</h3>
+      <p class="reason-text">
+        コンロの交換ひとつでも、遠慮なくご連絡ください。
+        小さなことからでも、丁寧に対応します。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-wrap" id="contact">
+  <span class="label">CONTACT</span>
+  <h2 class="sec-title">お問い合わせ</h2>
+  <div class="contact-inner">
+    <div>
+      <div class="tel-block">
+        <span class="tel-label">TEL</span>
+        <a href="tel:0853-53-2950" class="tel-number">0853-53-2950</a>
+        <p class="tel-hours">
+          営業時間 8:00〜17:00<br>
+          定休日：第2・第4土曜、日曜、祝日
+        </p>
+      </div>
+      <p class="contact-note">
+        「ちょっと聞いてみたいだけ」でも大丈夫です。<br>
+        まずはお気軽にお電話ください。
+      </p>
+    </div>
+    <div class="contact-info">
+      <div class="c-item">
+        <span class="c-label">ADDRESS</span>
+        <span class="c-val">
+          〒699-0751<br>
+          出雲市大社町杵築西2438-1
+        </span>
+      </div>
+      <div class="c-item">
+        <span class="c-label">FAX</span>
+        <span class="c-val">0853-53-2978</span>
+      </div>
+      <div class="c-item">
+        <span class="c-label">PARKING</span>
+        <span class="c-val">駐車場20台完備</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>&copy; 有限会社 杉原本店 All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.label,.sec-title,.svc-card,.menu-item,.phil-item,.reason-card,.flow-item,.case-item,.about-grid > *,.contact-inner > *,.contact-grid > *,.tel-block,.contact-info,.hero-badge,.about-lead,.about-body,.insta-handle,.insta-link');
+  els.forEach(function(el){el.classList.add('anim');});
+  document.querySelectorAll('[class$="-grid"],[class$="-list"],[class$="-items"]').forEach(function(g){
+    [].slice.call(g.children).forEach(function(c,i){if(i===1)c.classList.add('d1');else if(i===2)c.classList.add('d2');else if(i===3)c.classList.add('d3');});
+  });
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+  var bg=document.querySelector('.hero-bg');
+  if(bg)window.addEventListener('scroll',function(){bg.style.transform='translateY('+(window.scrollY*.35)+'px)';},{passive:true});
+})();
+</script>
+
+</body>
+</html>
